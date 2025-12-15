@@ -1,11 +1,163 @@
 <?xml version="1.0" ?>
-<robot name="dexhandv2_cobot_right" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+<robot name="dexhandv2_cobot_right" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 <xacro:property name="body_color" value="Gazebo/Silver" />
 
+<!-- Gazebo Sim Joint Position Controllers for all fingers -->
+
+<!-- Joint State Publisher Plugin -->
 <gazebo>
-  <plugin name="control" filename="libgazebo_ros_control.so"/>
+  <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+    <joint_name>R_Index_Yaw</joint_name>
+    <joint_name>R_Index_Pitch</joint_name>
+    <joint_name>R_Index_Flexor</joint_name>
+    <joint_name>R_Index_DIP</joint_name>
+    <joint_name>R_Middle_Yaw</joint_name>
+    <joint_name>R_Middle_Pitch</joint_name>
+    <joint_name>R_Middle_Flexor</joint_name>
+    <joint_name>R_Middle_DIP</joint_name>
+    <joint_name>R_Ring_Yaw</joint_name>
+    <joint_name>R_Ring_Pitch</joint_name>
+    <joint_name>R_Ring_Flexor</joint_name>
+    <joint_name>R_Ring_DIP</joint_name>
+    <joint_name>R_Pinky_Yaw</joint_name>
+    <joint_name>R_Pinky_Pitch</joint_name>
+    <joint_name>R_Pinky_Flexor</joint_name>
+    <joint_name>R_Pinky_DIP</joint_name>
+    <joint_name>R_Thumb_Yaw</joint_name>
+    <joint_name>R_Thumb_Roll</joint_name>
+    <joint_name>R_Thumb_Pitch</joint_name>
+    <joint_name>R_Thumb_Flexor</joint_name>
+    <joint_name>R_Thumb_DIP</joint_name>
+  </plugin>
 </gazebo>
+
+<!-- Joint Position Controller for Index Finger -->
+<gazebo>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Index_Pitch</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Index_Pitch/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Index_Flexor</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Index_Flexor/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Index_DIP</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Index_DIP/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+</gazebo>
+
+<!-- Joint Position Controller for Middle Finger -->
+<gazebo>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Middle_Pitch</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Middle_Pitch/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Middle_Flexor</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Middle_Flexor/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Middle_DIP</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Middle_DIP/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+</gazebo>
+
+<!-- Joint Position Controller for Ring Finger -->
+<gazebo>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Ring_Pitch</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Ring_Pitch/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Ring_Flexor</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Ring_Flexor/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Ring_DIP</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Ring_DIP/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+</gazebo>
+
+<!-- Joint Position Controller for Pinky Finger -->
+<gazebo>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Pinky_Pitch</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Pinky_Pitch/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Pinky_Flexor</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Pinky_Flexor/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Pinky_DIP</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Pinky_DIP/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+</gazebo>
+
+<!-- Joint Position Controller for Thumb -->
+<gazebo>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Thumb_Pitch</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Thumb_Pitch/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Thumb_Flexor</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Thumb_Flexor/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+  <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+    <joint_name>R_Thumb_DIP</joint_name>
+    <topic>/model/dexhand_v2/joint/R_Thumb_DIP/cmd_pos</topic>
+    <p_gain>50</p_gain>
+    <i_gain>0.1</i_gain>
+    <d_gain>1</d_gain>
+  </plugin>
+</gazebo>
+
+<!-- Material definitions for links -->
 <gazebo reference="base_link">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
@@ -16,170 +168,98 @@
 
 <gazebo reference="Index_Knuckle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Middle_Knuckle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Ring_Knuckle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Pinky_Knuckle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Index_Middle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Middle_Middle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Ring_Middle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Pinky_Middle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Index_Tip_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Midle_Tip_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Ring_Tip_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Pinky_Tip_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Thumb_Prox_KC_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Thumb_Dist_KC_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Thumb_Middle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Thumb_Tip_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Index_Knuckle_Cross_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Middle_Knuckle_Cross_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Ring_Knuckle_Cross_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Pinky_Knuckle_Cross_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Thumb_Knuckle_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Solid_Wrist_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Palm_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 <gazebo reference="Cobot_Forearm_1">
   <material>${body_color}</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
-  <selfCollide>true</selfCollide>
 </gazebo>
 
 </robot>
